@@ -21,7 +21,7 @@ calculate_cost(item="Apple", cost=2, quantity=10)
 # then they are returned as a TUPLE obj
 # However the function can return any obj
 
-# predicate functions like all() -> are all elements truthy,
+# predicate fn like all() -> are all elements truthy,
 # any() -> at least one element truthy, 
 
 # hasatttr() -> does obj has an attribute passed in the arg
@@ -54,8 +54,113 @@ for cum_average in cumulative_average(values):
 # Cumulative average: 4.60
 
 # Creating Closures
-# in python internals, a CELL is a wrapper obj that stores variables shared between outer and inner functions
+# in python internals, a CELL is a wrapper obj that stores variables shared between outer and inner fn
 
 # IMPORTANT: normally a fn stores variables in a call stack which gets destroyed when reutrn
 # but if an inner fn references a var from its enclosing outer, python moves that to CELL OBJ 
 # in heap so the inner one can access and mutate it
+
+# CLosures in more depth
+# an inner fn can access and update names in their enclosing fn
+# the oppsoite is not true
+
+# IMPORTANT: to turn an inner fn into a closure, it must be returned by
+# the outer fn and contain variables from the outer fn scope
+
+# EXAMPLE 1:
+def outer_fn():
+    name = "Affan"
+    def inner_fn():
+        print(f"Hi, {name}")
+    inner_fn()
+
+# EXAMPLE 2:
+def outer_fn():
+    name = "Affan"
+    def inner_fn():
+        print(f"Hi, {name}")
+    return inner_fn()
+
+# In e.g 1, the outer fn do not get a reference to inner fn so 
+# its names won't be available outside the outer fn
+
+# in e.g. 2, the outer fn returns a ref to the inner fn
+# so when we call outer_fn, we get a fn obj instead of greeting
+
+# IMP: int python, integers are immutable that is why we require nonlocal kw here
+def make_counter():
+    count = 0
+    def increment():
+        nonlocal count
+        count += 1
+        return count
+    return increment 
+
+
+
+# CREATING CLOSURES TO RETAIN STATE
+
+# Creating Factory Fn
+def make_root_calculator(root_degree, precision=2):
+    def root_calculator(number):
+        return round(pow(number, 1/root_degree), precision)
+    return root_calculator
+
+square_root = make_root_calculator(2,4)
+cube_root = make_root_calculator(3,4)
+
+square_root(42)
+cube_root(1000)
+
+
+# Building Stateful Functions
+# use closure to retain state between fn calls
+def cumulative_average():
+    data = []
+    def avg(value):
+        data.append(value)
+        return sum(data) / len(data)
+    return avg
+
+
+# Callback Functions
+def callback(text):
+    def closure():
+        label.config(text=text)
+    return closure
+
+
+button = tK.Button(
+    command = callback("Hi")
+)
+
+# Writing Decorators
+# decorator is just a wrapper that takes in a function as argument and it can do something 
+# before and after invocation of that function
+# Types:
+# function based -> function in and function out (which are basically closures)
+# @decorator is short for func = decorator(func)
+# Class based 
+
+# Implementing Memoization w/ Closure
+# Memoization is a common caching technique to prevent a function 
+# from running again with same inputs
+# works by storing result for a given input args
+def memoize(function):
+    cache = {}
+    def closure(number):
+        if number not in cache:
+            cache[number] = function(number)
+        return cache[number]
+    return closure
+
+@memoize
+def slow_operation(number):
+    sleep(0.5)
+
+
+# Encapsualtion with Closures
+# python has no concept of public, protected or private instead
+# it uses naming conventions to suggest visibility: name, _name and __name
+
+# Instead we can use Closure to to achieve stricter data encapsulation
