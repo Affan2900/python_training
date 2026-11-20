@@ -46,8 +46,8 @@ class ObjCounter:
 
 c = ObjCounter()
 c.increase()
-print(c.num_instances)
-print(ObjCounter.num_instances)
+# print(c.num_instances)
+# print(ObjCounter.num_instances)
 
 # Can't access instances through the Class, only from Instances but can access them in the child Class when Parent is passed through inheritance
 
@@ -63,6 +63,110 @@ class SampleClass:
         print(f"Instance attribute: {self.instance_attr}")
 
 
-print(SampleClass.__dict__) # holds instances and attributes
+# print(SampleClass.__dict__) # holds instances and attributes
 
 # Dynamic Class and Instance attributes
+# we can add instances to a class even after its declaration
+
+john = {
+    "name": "John",
+    "age": 25
+}
+class Record:
+    """ Holds a record of data"""
+
+john_record = Record()
+
+for item, value in john.items():
+    setattr(john_record, item, value)
+
+print(john_record.name)
+
+# can also use dot notaiton
+class User:
+    pass
+jane = User()
+jane.name = "Jane Doe"
+
+# same for methods
+def __init__(self,name,job):
+    self.name = name
+    self.job = job
+
+User.__init__ = __init__
+
+# Property and Descriptor-Based Attributes
+# function like behavior for attributes
+# define inside a class
+@radius.setter
+def radius(self,value):
+    if not isinstance(value, int | float) or value < 0:
+        raise ValueError("Radius must be a non-negative number")
+    self._radius = value
+
+# when using same checks for more than one attributes, the code gets repetitive
+# instead of writing the same code again use a descriptor
+class PositiveNumber:
+    def __set_name__(self, owner, name):
+        self._name = name
+
+    def __get__(self, instance, owner):
+        return instance.__dict__[self._name]
+
+    def __set__(self, instance, value):
+        if not isinstance(value, int | float) or value <= 0:
+            raise ValueError("positive number expected")
+        instance.__dict__[self._name] = value
+
+class Circle:
+    radius = PositiveNumber()
+
+
+class Square:
+    side = PositiveNumber()
+
+# Lightweight Slot attributes
+__slots__ = ('x','y')
+# removes the __dict__ and adds the descriptor objects on the class
+
+# Instance methods
+# simple functions inside class with self as first argument
+#
+# When calling the instance method suing the Class obj itself, we need to pass a self argument or instance reference otherwise they throw a typeError
+
+# Class Method
+# decorated with @classmethod
+# first arg is cls (class reference)
+# can be called on class or instance
+@classmethod
+def from_sequence(cls, sequence):
+    return cls(*sequence)
+
+# Static Method
+# don't take cls or self argument
+# use when logic is independent of class and instance
+@staticmethod
+def from_string(name):
+    print(f"Hello {name}")
+
+
+# Getter and Setter methods & Properties
+    @name.setter
+    def name(self, value):
+        self._name = value.upper()
+    # called on all the name variable declared in this class
+
+
+
+# Debugging Python Classes
+# AttributeError : 
+    # when the attribute is not found in the instance, the class and then in the parent classes 
+# TypeError:
+    # when applying an operation or fn to an object that doesn't support it
+# NotImplementedError:
+    # when an abstract methods isn't implemented in a concrete class 
+
+
+# Standard Library in Python
+
+# Data Classes
