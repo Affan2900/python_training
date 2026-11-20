@@ -160,7 +160,132 @@ def slow_operation(number):
 
 
 # Encapsualtion with Closures
+# Encapsulation -> protecting object's data from outside world and preventing direct access
 # python has no concept of public, protected or private instead
 # it uses naming conventions to suggest visibility: name, _name and __name
 
 # Instead we can use Closure to to achieve stricter data encapsulation
+def Stack():
+    _items = []
+
+    def push(item):
+        _items.append(item)
+    
+    def pop():
+        return _items.pop()
+    
+    def closure():
+        pass
+
+    closure.push = push # as fn are objects, so we can attach arbitrary attributes to them
+    closure.pop = pop
+    return closure
+
+my_stack = Stack()
+my_stack.push(10)
+my_stack.push(20)
+print(my_stack.pop())
+
+
+# an Alternative to Closures is Callable Instance method in Class
+class RootCalulator:
+    def __init__(self,root_degree,precision=2):
+        self.root_degree = root_degree
+        self.precision = precision
+
+    def __call__(self,number):
+        return round(pow(number, 1/self.root_degree), self.precision)
+
+square_root = RootCalulator(2,4)
+cube_root = RootCalulator(3,4)
+
+print(square_root(42))
+print(cube_root(1000))
+# By providing the .__call__() method, you transform your class instances into callable objects
+
+# Do not pass Mutable obj as fn params, because the obj is saved on the fn itself 
+# even when fn is called by 2 different instances of a class
+# e.g:
+def append(item, target= []):
+    target.append(item)
+    return target
+
+append_to(1)
+#[1]
+append_to(2)
+#[1, 2]
+append_to(3)
+#[1, 2, 3]
+
+# What is Keyword Argument -> connect(host="localhost")
+# *args and **kwargs -> python packs the args into a tuple and kwargs into dict
+
+# Positional-Only Arguments
+# argument beofre the "/" are positional only and can't be specified by keywords
+def format_name(first_name, last_name, / , title = None):
+    pass
+
+# Keyword-Only Arguments
+# two ways to do this:
+# a bare * in the params
+def connect(host, *, port=5432, timeout=10):
+    pass
+# after *args (remember args can be any word )
+def log(*messages, sep=" ", end="\n"):
+    pass
+
+# An example contianing combination of above both:
+# function (x,y,/,z,w,*,a,b)
+
+# Packing and Unpacking arguments
+# preceding an iterable with * is an unpacking operation 
+numbers = [12,22,44]
+# during invocation only => unpacked values are assgined to the variables defined in fn argument
+def function(x,y,z):
+    pass
+function(*numbers)
+
+
+# In the following example: the unpacking an the *args is used simultaneously
+def function(*args):
+   print(args)
+
+
+numbers = [1, 2, 3, 4, 5]
+function(*numbers)
+#(1, 2, 3, 4, 5)
+
+# Unpacking Keyword Arguments:
+def function(one,two,three):
+    pass
+numbers = {"one":1,"two":2,"three":3}
+function(**numbers)
+# {"one":1,"two":2,"three":3}
+
+# Docstrings and Annotations
+# Docstrings: explain what a fn does -> include return types, args, errors it raises and examples
+# use print(fn.__doc__) to print a fn docstring
+print(average.__doc__)
+
+# Annotations
+# give hints to the caller about types
+def foo(a:int, b:str) -> float:
+    pass
+
+def una(a:int = 10, **kwargs) -> Optional[str]:
+    pass
+# can view annotations using 
+print(una.__annotations__)
+
+# Static type checks
+def add(a: int | float, b: int | float) -> int | float:
+    return a + b
+
+
+# Asynchronus Functions
+# asynchornus fn depend on coroutine functions which return a coroutine obj
+# which can be entered, exited and resumed at different points
+
+# Call Stack, MicroTask Queue, MacroTask Queue
+# Once the Call Stack is completely empty, the Event Loop moves the
+# continuation from the Microtask Queue back onto the Call Stack

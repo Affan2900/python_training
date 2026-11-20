@@ -1,3 +1,5 @@
+# Numbers, Strings, Booleans are immutable. Reassigning the obj creates a new obj in the memory 
+
 # strings are inherently a sequence  of unicode characters
 # for example 'A' is U+0041
 # which we can inspect with ord()
@@ -29,4 +31,7 @@ print("Hello World".replace("World", "Python"))
 #slicing
 welcome = "Welcome to real py"
 print(welcome[0:6]) # left one inclusive and right one exclusive
+
+# "" -> simple static literal string
+# f"" -> dynamic and can evalaute expressions inside
 
