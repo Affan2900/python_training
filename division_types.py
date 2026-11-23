@@ -17,3 +17,14 @@ print(int(2.3))
 print(int("3")) # works fine
 
 print(float(c.real))
+
+# in Python, Variables are name and not boxes
+a = [1,2,3]
+b = a # here b is just pointing at a and not a copy
+a.append(5)
+# print(a is b) # True
+x = [1,2]
+y = [1,2]
+
+# x == y # True
+# print(x is y)  # False

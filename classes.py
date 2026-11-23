@@ -99,6 +99,9 @@ class Number:
 # Method notation is also supported for the Comparison OPerator Methods
 # __lt__(self, other)
 
+# Identity Opeators
+# when two variables point to same obj in the memory
+# No Dunder method for it
 
 # Membership Operators
 # the in operator has the method __contains__(self, item)

@@ -20,3 +20,5 @@ print(buffer)
 print(b"Hello".hex()) # converts to hexadecimal string
 
 print(bytes.fromhex("48656c6c6f")) # converts to bytes from hexadecimal string
+
+# Converted to bytes to store and send it

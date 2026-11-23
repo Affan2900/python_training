@@ -35,3 +35,5 @@ print(welcome[0:6]) # left one inclusive and right one exclusive
 # "" -> simple static literal string
 # f"" -> dynamic and can evalaute expressions inside
 
+name = "Al"
+print("hi {name}")
