@@ -151,7 +151,7 @@ def __delattr__(self, name):
 # Managing Attributes through Descriptors
 # Descriptor classes are used to avoid repetitive code for applying same validation, formatting or logging logic
 class NonNegative:
-    def __set_name__(self, owner, name):
+    def __set_name__(self, owner, name): # IMPORTANT: this is used for isolation of each instance attribute so they don't mixup and modify each other
         self.name = name
     
     def __get__(self, instance, owner=None):

@@ -199,3 +199,9 @@ class University:
 
 # Dependency Injection: passing dependencies as arguments 
 IndustrialRobot(Body(), Arm())
+
+# Make a class Abstract by adding an abstract method in it using Decorator
+class Shape(ABC):
+    @abstractmethod
+    def area():
+        pass
