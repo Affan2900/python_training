@@ -61,7 +61,7 @@ for cum_average in cumulative_average(values):
 # in heap so the inner one can access and mutate it
 
 # Closures in more depth
-# an inner fn can access and update names in their enclosing fn
+# an inner fn can access and update names in their enclosing fn but update requires it to be referenced using nonlocal
 # the oppsoite is not true
 
 # IMPORTANT: to turn an inner fn into a closure, it must be returned by
@@ -86,6 +86,8 @@ def outer_fn():
 
 # in e.g. 2, the outer fn returns a ref to the inner fn
 # so when we call outer_fn, we get a fn obj instead of greeting
+
+# Also __iadd__ adds in-place, so reference is updated too. While a = a+ [2], make a new copy
 
 # IMP: int python, integers are immutable that is why we require nonlocal kw here
 def make_counter():
