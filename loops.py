@@ -25,3 +25,7 @@ replace(nums)
 print(nums)       # [1, 2, 3]: caller's name is unchanged
 
 # IMMUTABLE args can't be changed in place so they LOOK LIKE PASS BY VALUE
+
+# LIST COMPREHENSION
+sqlist = [x * x for x in range(1, 11) if x % 2 != 0]
+print(sqlist) # [1, 9, 25, 49, 81]

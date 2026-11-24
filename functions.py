@@ -17,7 +17,7 @@ calculate_cost(item="Apple", cost=2, quantity=10)
 # -> return a value
 # -> or both of above
 
-# IMPORTANT: if we specify multiple comma-separated expression ina return statement, 
+# IMPORTANT: if we specify multiple comma-separated expression in a return statement, 
 # then they are returned as a TUPLE obj
 # However the function can return any obj
 
@@ -60,7 +60,7 @@ for cum_average in cumulative_average(values):
 # but if an inner fn references a var from its enclosing outer, python moves that to CELL OBJ 
 # in heap so the inner one can access and mutate it
 
-# CLosures in more depth
+# Closures in more depth
 # an inner fn can access and update names in their enclosing fn
 # the oppsoite is not true
 
@@ -220,8 +220,26 @@ append_to(3)
 # What is Keyword Argument -> connect(host="localhost")
 # *args and **kwargs -> python packs the args into a tuple and kwargs into dict
 
+# Packing and Unpacking Arguments
+
+# Packing -> bundling multiple values into a single container
+
+
+# Unpacking -> extract those values back into individual variables
+def f(*args):
+    print(args)
+
+t = (1, 2, 3)
+f(*t)      # (1, 2, 3)  
+# EXAMPLE EXPLANATION: because *t was passed as an argument so it is first unpacking 
+# t = (1,2,3) into 1,2 and 3 individual variables, and then because the fn def contain *args, so it then repacks into a tuple (1,2,3)
+
+
+# IMPORTANT: packing is done in function definition while unpacking during function calling
+# *unpacking positional args, ** unpacking keyword args
+
 # Positional-Only Arguments
-# argument beofre the "/" are positional only and can't be specified by keywords
+# argument before the "/" are positional only and can't be specified by keywords
 def format_name(first_name, last_name, / , title = None):
     pass
 
@@ -289,3 +307,91 @@ def add(a: int | float, b: int | float) -> int | float:
 # Call Stack, MicroTask Queue, MacroTask Queue
 # Once the Call Stack is completely empty, the Event Loop moves the
 # continuation from the Microtask Queue back onto the Call Stack
+
+# Partial Functions in Python
+# from a already defined function, fix some arguments of it, either psoitionally or using keyword naming
+# Can use *args and **kwargs in them as well
+# A normal function
+def add(a, b, c):
+    return 100 * a + 10 * b + c
+
+# A partial function with b = 1 and c = 2
+add_part = partial(add, c = 2, b = 1)
+
+# Calling partial function
+print(add_part(3))
+
+
+# LAMBDA Functions
+# special funciton without the Function name
+# Syntax: lambda [parameters]: expression
+greet_user = lambda name: print(f'Hey {name}')
+greet_user("Affan")
+
+
+# Monkey Patching:
+# overriding modules at runtime
+# monk.py
+class A:
+    def func():
+        print("func is being called")
+
+
+def monkey_f():
+    print("func is being monkey patched")
+
+monk.A.func = monkey_f
+obj = monk.A()
+obj.func()
+
+
+# Thinking Recursively
+houses = ["H1", "H2", "H3", "H4", "H5", "H6"]
+
+def delvier_recursively(houses):
+    if len(houses) == 1:
+        print(f"Delivering to the last house {houses[0]}")
+    else:
+        mid = len(houses) // 2
+        first_half = houses[:mid]
+        second_half = houses[mid:] 
+        
+        delvier_recursively(first_half)
+        delvier_recursively(second_half)
+
+# factorial with recursive
+def factorial_recursive(n):
+    if n==1:
+        return 1
+    else:
+        return n * factorial_recursive(n-1)
+
+
+# Managing States:
+# -> Thread the state by passing it in argument through each recursive calls
+# -> Keep the state in global
+
+# IMPORTANT: nonlocal -> variable in  outer scope but not global scope
+# gloabl -> in the global scope
+
+# Recursive Data Structure in Python: A data structure is recursive if it can be
+# deﬁned in terms of a smaller version of itself.
+# Starting w/ empty list we can generate any list recurisvely
+
+attach_head(1,                                                  # Will return [1, 46, -31, "hello"]
+            attach_head(46,                                     # Will return [46, -31, "hello"]
+                        attach_head(-31,                        # Will return [-31, "hello"]
+                                    attach_head("hello", [])))) # Will return ["hello"]
+
+
+# Can use memoization, LRU cache in recursion to avoid computing the same thing multiple times
+
+# WHAT IS TAIL-CALL ELIMINATION:
+# if a functions final call is to call itself, then the
+# compiler uses the current stack instead of allocating a new one
+
+# WHY PYTHON DID NOT ADD THEM: because they erased the stack this making
+# debugging hard
+
+# NO STRUCTURAL SHARING in python: in other languages linked list are immutable thus dividng them use O(1) time and space
+# but in python dividing using [:1] makes a new copy

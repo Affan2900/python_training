@@ -38,3 +38,37 @@ print(new_tuple)
 brand_new_tuple = ('a','a', 'b', 'a')
 
 print(brand_new_tuple.count('a'))
+
+# del and element of the list
+# del list1[1]
+
+# Repetiion:
+['e'] * 4 # [ 'e', 'e', 'e', 'e']
+
+# Adding elements in List
+# .append() adds at end
+# .insert() adds at an index
+list2.insert(10,2)
+print(list2)
+
+# remove ele from a list
+# .remove() first occurance
+# .pop() at an index or the last element
+
+# Copy without reference
+new_list = list1.copy()
+
+# tuple can be created without parenthesis:
+tup = 10, 20, 30
+
+# create tuple using a tuple creator
+numbers = [1,2,3]
+tup = tuple(numbers)
+
+# Accessing elements of a tuple
+print(tup[0])
+print(tup[-2])
+
+# Tuple Unpacking
+person = ('Affan', 23, 'Lahore')
+name, age, city = person

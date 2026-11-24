@@ -31,6 +31,9 @@ class Cube(Square):
 # 2.Child before parent
 # 3.Order of the classes passed in the params
 
+# [cls, obj] -> first argument determines the position while second argument determines the MRO list
+
+# IMPORTANT: super() calls the next class with init in the MRO list even if that is parent or not
 
 # DUNDER METHODS in Python
 # 1. __new__() -> responsible for allocating memory for new obj
@@ -203,3 +206,5 @@ class FibonacciIterator:
 
 # using __enter__() -> setup runtime, acquire resource and may return an obj
 # and __exit__() -> cleans runtime context, release resources and handles exceptions
+
+

@@ -170,3 +170,32 @@ def from_string(name):
 # Standard Library in Python
 
 # Data Classes
+
+
+
+
+# ALTERNATIVES to Inheritance
+# Composition: has-a-relation
+# better at encapsulation because it is not revealing entire interface
+# With composition, only methods that we explicitly forward are reachable
+class IndustrialRobot:
+    def __init__(self):
+        self.body = Body()
+        self.arm = Arm()
+    
+
+# Aggregation: softer has-a relation
+class Instructor:
+    def __init__(self, name):
+        self.name = name
+
+class University:
+    def __init__(self, name, instructors):
+        self.name = name
+        self.instructors = instructors   # passed in, not created here
+
+
+# Association: 'uses-a' relationship
+
+# Dependency Injection: passing dependencies as arguments 
+IndustrialRobot(Body(), Arm())

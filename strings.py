@@ -37,3 +37,5 @@ print(welcome[0:6]) # left one inclusive and right one exclusive
 
 name = "Al"
 print("hi {name}")
+
+# python does not have a char dtype, instead a string of length 1 is used
