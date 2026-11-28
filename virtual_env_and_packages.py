@@ -67,7 +67,7 @@
 # to make it lightweight, the Python environemnt does not copy the entire Python env but only the necessary one'set
 # and also uses the standard-library packacges form the python installation used to create the venv
 
-# sys.base_prefix ius path to base Python installation
+# sys.base_prefix is path to base Python installation
 # sys.prefix is path to virtual env folder
 # sys.path contains paths to all the packages installed in the venv
 
